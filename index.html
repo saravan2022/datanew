@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Restaurant Menu & Order Manager</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="top-bar">
+      <h1>Restaurant Menu &amp; Order Manager</h1>
+      <p class="tagline">Manage menus, take orders, and track monthly sales</p>
+    </header>
+
+    <main class="layout">
+      <section class="panel menu-panel" aria-labelledby="menu-heading">
+        <div class="panel-header">
+          <h2 id="menu-heading">Menu Items</h2>
+          <button id="add-item-btn" class="primary">Add Menu Item</button>
+        </div>
+        <table class="data-table" aria-describedby="menu-heading">
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Category</th>
+              <th scope="col" class="numeric">Price</th>
+              <th scope="col" class="actions-column">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="menu-table-body"></tbody>
+        </table>
+      </section>
+
+      <section class="panel cart-panel" aria-labelledby="cart-heading">
+        <div class="panel-header">
+          <h2 id="cart-heading">Current Order</h2>
+        </div>
+        <div id="cart-empty-state" class="empty-state">Cart is empty</div>
+        <table class="data-table" id="cart-table" hidden>
+          <thead>
+            <tr>
+              <th scope="col">Item</th>
+              <th scope="col" class="numeric">Qty</th>
+              <th scope="col" class="numeric">Price</th>
+              <th scope="col" class="numeric">Total</th>
+              <th scope="col" class="actions-column">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="cart-table-body"></tbody>
+        </table>
+        <div class="cart-summary" hidden>
+          <span id="cart-total-label">Total:</span>
+          <strong id="cart-total">Rs 0.00</strong>
+        </div>
+        <div class="cart-actions">
+          <button id="clear-cart-btn" class="secondary" disabled>Clear Cart</button>
+          <button id="checkout-btn" class="primary" disabled>Checkout &amp; Generate Receipt</button>
+        </div>
+      </section>
+
+      <section class="panel receipt-panel" aria-labelledby="receipt-heading">
+        <div class="panel-header">
+          <h2 id="receipt-heading">Receipt</h2>
+          <button id="print-receipt-btn" class="secondary" disabled>Print Receipt</button>
+        </div>
+        <div id="receipt-body" class="receipt" aria-live="polite"></div>
+      </section>
+
+      <section class="panel report-panel" aria-labelledby="report-heading">
+        <div class="panel-header">
+          <h2 id="report-heading">Monthly Sales Report</h2>
+          <div class="report-controls">
+            <label for="report-month">Select month</label>
+            <input type="month" id="report-month" />
+          </div>
+        </div>
+        <div id="report-summary" class="report-summary empty-state">No sales recorded yet</div>
+        <table class="data-table" id="report-table" hidden>
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Order #</th>
+              <th scope="col" class="numeric">Items</th>
+              <th scope="col" class="numeric">Total</th>
+            </tr>
+          </thead>
+          <tbody id="report-table-body"></tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3">Monthly Total</td>
+              <td class="numeric" id="report-month-total">Rs 0.00</td>
+            </tr>
+          </tfoot>
+        </table>
+      </section>
+    </main>
+
+    <dialog id="item-dialog">
+      <form id="item-form">
+        <header>
+          <h3 id="item-form-title">Add Menu Item</h3>
+        </header>
+        <div class="form-field">
+          <label for="item-name">Name</label>
+          <input type="text" id="item-name" name="name" required />
+        </div>
+        <div class="form-field">
+          <label for="item-category">Category</label>
+          <input type="text" id="item-category" name="category" placeholder="e.g., Breakfast" />
+        </div>
+        <div class="form-field">
+          <label for="item-price">Price (Rs)</label>
+          <input type="number" min="0" step="0.5" id="item-price" name="price" required />
+        </div>
+        <footer class="dialog-actions">
+          <button type="button" id="cancel-item-btn" class="secondary">Cancel</button>
+          <button type="submit" class="primary">Save</button>
+        </footer>
+        <input type="hidden" id="item-id" name="id" />
+      </form>
+    </dialog>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
